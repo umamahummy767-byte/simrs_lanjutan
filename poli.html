@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES - Pemeriksaan Poli</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a class="active" href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a href="kasir.html">Kasir</a>
+        <a href="laboratorium.html">Laboratorium</a>
+        <a href="radiologi.html">Radiologi</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="card">
+            <h2>Form Pemeriksaan Poli</h2>
+
+            <input type="text" id="namaPasien" placeholder="Nama Pasien">
+
+            <br><br>
+
+            <input type="text" id="diagnosa" placeholder="Diagnosa">
+
+            <br><br>
+
+            <input type="text" id="tindakan" placeholder="Tindakan">
+
+            <br><br>
+
+            <button id="submit" onclick="submitPoli()">Simpan</button>
+        </div>
+
+        <div class="card">
+            <h2>List Pemeriksaan Poli</h2>
+
+            <table border="1" width="100%">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Diagnosa</th>
+                        <th>Tindakan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelPoli">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        let Pasien = []
+        let indexupdate = -1
+
+        function submitPoli() {
+
+            let namaPasien = document.getElementById("namaPasien").value.trim()
+            let diagnosa = document.getElementById("diagnosa").value.trim()
+            let tindakan = document.getElementById("tindakan").value.trim()
+
+            if (namaPasien, diagnosa, tindakan) {
+
+                if (indexupdate !== -1) {
+
+                    Pasien[indexupdate] = {
+                        namaPasien,
+                        diagnosa,
+                        tindakan
+                    }
+
+                    document.getElementById("submit").innerText = "Simpan"
+                    indexupdate = -1
+
+                    alert("Data pemeriksaan berhasil diupdate")
+
+                } else {
+
+                    Pasien.push({
+                        namaPasien,
+                        diagnosa,
+                        tindakan
+                    })
+
+                    alert("Data pemeriksaan berhasil disimpan")
+                }
+
+                renderTable()
+
+                document.getElementById("namaPasien").value = ""
+                document.getElementById("diagnosa").value = ""
+                document.getElementById("tindakan").value = ""
+
+            } else {
+                alert("Semua data wajib diisi")
+            }
+        }
+
+        function renderTable() {
+
+            let html = ""
+
+            Pasien.forEach((item, index) => {
+
+                html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${item.namaPasien}</td>
+                    <td>${item.diagnosa}</td>
+                    <td>${item.tindakan}</td>
+                    <td><span class="badge wait">Selesai</span></td>
+                    <td>
+                        <button onclick="updatePoli(${index})">Update</button>
+                        <button onclick="deletePoli(${index})">Delete</button>
+                    </td>
+                </tr>
+                `
+            })
+
+            document.getElementById("tabelPoli").innerHTML = html
+        }
+
+        function deletePoli(index) {
+
+            let konfirmasi =
+                confirm(`Yakin ingin hapus data ${Pasien[index].namaPasien}?`)
+
+            if (konfirmasi) {
+                Pasien.splice(index, 1)
+                renderTable()
+                alert("Data berhasil dihapus")
+            }
+        }
+
+        function updatePoli(index) {
+
+            document.getElementById("submit").innerText = "Update"
+            document.getElementById("namaPasien").value = Pasien[index].namaPasien
+            document.getElementById("diagnosa").value = Pasien[index].diagnosa
+            document.getElementById("tindakan").value = Pasien[index].tindakan
+            indexupdate = index
+        }
+
+    </script>
+
+</body>
+
+</html>

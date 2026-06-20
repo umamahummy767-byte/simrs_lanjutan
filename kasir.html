@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES - Kasir</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a class="active" href="kasir.html">Kasir</a>
+        <a href="laboratorium.html">Laboratorium</a>
+        <a href="radiologi.html">Radiologi</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="card">
+            <h2>Form Kasir</h2>
+
+            <input type="text" id="namaPasien" placeholder="Nama Pasien">
+
+            <br><br>
+
+            <input type="number" id="totalPembayaran" placeholder="Total Pembayaran">
+
+            <br><br>
+
+            <button id="submit" onclick="submitKasir()">Simpan</button>
+        </div>
+
+        <div class="card">
+            <h2>List Kasir</h2>
+
+            <table border="1" width="100%">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Pasien</th>
+                        <th>Total Pembayaran</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelKasir">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        let Pasien = []
+        let indexupdate = -1
+
+        function submitKasir() {
+
+            let namaPasien = document.getElementById("namaPasien").value.trim()
+            let totalPembayaran = document.getElementById("totalPembayaran").value.trim()
+
+            if (namaPasien && totalPembayaran) {
+
+                if (indexupdate !== -1) {
+
+                    Pasien[indexupdate] = {
+                        namaPasien,
+                        totalPembayaran
+                    }
+
+                    document.getElementById("submit").innerText = "Simpan"
+                    indexupdate = -1
+
+                    alert("Data kasir berhasil diupdate")
+
+                } else {
+
+                    Pasien.push({
+                        namaPasien,
+                        totalPembayaran
+                    })
+
+                    alert("Data kasir berhasil disimpan")
+                }
+
+                renderTable()
+
+                document.getElementById("namaPasien").value = ""
+                document.getElementById("totalPembayaran").value = ""
+
+            } else {
+                alert("Semua data wajib diisi")
+            }
+        }
+
+        function renderTable() {
+
+            let html = ""
+
+            Pasien.forEach((item, index) => {
+
+                html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${item.namaPasien}</td>
+                    <td>Rp ${item.totalPembayaran}</td>
+                    <td><span class="badge wait">Lunas</span></td>
+                    <td>
+                        <button onclick="updateKasir(${index})">Update</button>
+                        <button onclick="deleteKasir(${index})">Delete</button>
+                    </td>
+                </tr>
+                `
+            })
+
+            document.getElementById("tabelKasir").innerHTML = html
+        }
+
+        function deleteKasir(index) {
+
+            let konfirmasi =
+                confirm(`Yakin ingin hapus data ${Pasien[index].namaPasien}?`)
+
+            if (konfirmasi) {
+                Pasien.splice(index, 1)
+                renderTable()
+                alert("Data berhasil dihapus")
+            }
+        }
+
+        function updateKasir(index) {
+
+            document.getElementById("submit").innerText = "Update"
+            document.getElementById("namaPasien").value = Pasien[index].namaPasien
+            document.getElementById("totalPembayaran").value = Pasien[index].totalPembayaran
+            indexupdate = index
+        }
+
+    </script>
+
+</body>
+
+</html>

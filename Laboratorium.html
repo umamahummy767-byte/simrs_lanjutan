@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a href="kasir.html">Kasir</a>
+        <a class="active" href="laboratorium.html">Laboratorium</a>
+        <a href="radiologi.html">Radiologi</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="card">
+            <h2>Laboratorium</h2>
+
+            <input type="text" id="namaPasien" placeholder="Nama Pasien">
+
+            <select id="jenisPemeriksaan">
+                <option value="">Pilih Pemeriksaan Laboratorium</option>
+                <option value="Hematologi">Hematologi</option>
+                <option value="Kimia Darah">Kimia Darah</option>
+                <option value="Urinalisis">Urinalisis</option>
+                <option value="Tes Gula Darah">Tes Gula Darah</option>
+                <option value="Kolesterol">Kolesterol</option>
+                <option value="Asam Urat">Asam Urat</option>
+                <option value="Tes Kehamilan">Tes Kehamilan</option>
+                <option value="COVID-19">COVID-19</option>
+                <option value="Fungsi Hati">Fungsi Hati</option>
+                <option value="Fungsi Ginjal">Fungsi Ginjal</option>
+            </select>
+
+            <input type="text" id="hasilLab" placeholder="Hasil Laboratorium">
+
+            <button id="submit" onclick="simpanLab()">Simpan Hasil</button>
+        </div>
+
+        <div class="card">
+            <h2>Data Pemeriksaan Lab</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Pasien</th>
+                        <th>Pemeriksaan</th>
+                        <th>Hasil</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelLab">
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        let laboratorium = [];
+        let indexUpdate = -1;
+
+        function simpanLab() {
+
+            let nama = document.getElementById("namaPasien").value.trim();
+            let jenisPemeriksaan = document.getElementById("jenisPemeriksaan").value;
+            let hasil = document.getElementById("hasilLab").value.trim();
+
+            if (nama, jenisPemeriksaan, hasil) {
+
+                if (indexUpdate !== -1) {
+
+                    laboratorium[indexUpdate] = {
+                        nama,
+                        pemeriksaan: jenisPemeriksaan,
+                        hasil
+                    };
+
+                    document.getElementById("submit").innerText = "Simpan Hasil";
+                    indexUpdate = -1;
+
+                    alert("Data laboratorium berhasil diupdate!");
+
+                } else {
+
+                    laboratorium.push({
+                        nama,
+                        pemeriksaan: jenisPemeriksaan,
+                        hasil
+                    });
+
+                    alert("Data laboratorium berhasil disimpan!");
+                }
+
+                renderTable();
+
+                document.getElementById("namaPasien").value = "";
+                document.getElementById("hasilLab").value = "";
+                document.getElementById("jenisPemeriksaan").selectedIndex = 0;
+
+            } else {
+                alert("Semua data harus diisi!");
+            }
+        }
+
+        function renderTable() {
+
+            let html = "";
+
+            laboratorium.forEach((item, index) => {
+
+                html += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${item.nama}</td>
+                <td>${item.pemeriksaan}</td>
+                <td>${item.hasil}</td>
+                <td>
+                    <button onclick="updateLab(${index})">Update</button>
+                    <button onclick="deleteLab(${index})">Delete</button>
+                </td>
+            </tr>
+            `;
+            });
+
+            document.getElementById("tabelLab").innerHTML = html;
+        }
+
+        function deleteLab(index) {
+
+            let konfirmasi = confirm(
+                `Yakin ingin menghapus data ${laboratorium[index].nama}?`
+            );
+
+            if (konfirmasi) {
+
+                laboratorium.splice(index, 1);
+
+                renderTable();
+
+                alert("Data berhasil dihapus!");
+            }
+        }
+
+        function updateLab(index) {
+
+            document.getElementById("namaPasien").value =
+                laboratorium[index].nama;
+
+            document.getElementById("jenisPemeriksaan").value =
+                laboratorium[index].pemeriksaan;
+
+            document.getElementById("hasilLab").value =
+                laboratorium[index].hasil;
+
+            document.getElementById("submit").innerText = "Update";
+
+            indexUpdate = index;
+        }
+
+        renderTable();
+    </script>
+
+</body>
+
+</html>
