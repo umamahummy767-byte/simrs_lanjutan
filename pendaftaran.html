@@ -65,7 +65,8 @@
 
     <script>
 
-    let Pasien = []
+    let Pasien = localStorage.getItem('pasien') ? JSON.parse(localStorage.
+    getItem('pasien')) : []
     let indexupdate = -1
 
     function submitRegister() {
@@ -80,10 +81,9 @@
                     namaPasien,
                     poli
                 }
-
+                localStorage.setItem('pasien', JSON.stringify(Pasien))
                 document.getElementById("submit").innerText = "Simpan"
                 indexupdate = -1
-
                 alert("Pasien Berhasil diupdate")
 
             } else {
@@ -92,13 +92,13 @@
                     namaPasien,
                     poli
                 })
-
+                localStorage.setItem('pasien', JSON.stringify(Pasien))
                 alert("Pasien Berhasil disimpan")
             }
 
-            renderTable()
-            document.getElementById("namaPasien").value = ""
-            document.getElementById("poli").selectedIndex = 0
+            renderTable();
+            document.getElementById("namaPasien").value = "";
+            document.getElementById("poli").selectedIndex = 0;
 
         } else {
             alert("Nama pasien wajib diisi")
@@ -132,17 +132,18 @@
         if (konfirmasi) {
             Pasien.splice(index, 1)
             renderTable()
+            localStorage.setItem('pasien', JSON.stringify(Pasien))
             alert("Pasien berhasil dihapus")
         }
     }
-
+    
     function updateRegister(index) {
         document.getElementById("submit").innerText = "Update"
         document.getElementById("namaPasien").value = Pasien[index].namaPasien
         document.getElementById("poli").value = Pasien[index].poli
         indexupdate = index
     }
-
+    renderTable();
     </script>
 
 </body>

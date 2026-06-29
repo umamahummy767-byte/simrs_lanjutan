@@ -66,7 +66,8 @@
 
     <script>
 
-        let Pasien = []
+        let Poli = localStorage.getItem('Poli') ? JSON.parse(localStorage.
+        getItem('Poli')) : []
         let indexupdate = -1
 
         function submitPoli() {
@@ -79,12 +80,12 @@
 
                 if (indexupdate !== -1) {
 
-                    Pasien[indexupdate] = {
+                    Poli[indexupdate] = {
                         namaPasien,
                         diagnosa,
                         tindakan
                     }
-
+                    localStorage.setItem('Poli', JSON.stringify(Poli))
                     document.getElementById("submit").innerText = "Simpan"
                     indexupdate = -1
 
@@ -92,12 +93,12 @@
 
                 } else {
 
-                    Pasien.push({
+                    Poli.push({
                         namaPasien,
                         diagnosa,
                         tindakan
                     })
-
+                    localStorage.setItem('Poli', JSON.stringify(Poli))
                     alert("Data pemeriksaan berhasil disimpan")
                 }
 
@@ -116,7 +117,7 @@
 
             let html = ""
 
-            Pasien.forEach((item, index) => {
+            Poli.forEach((item, index) => {
 
                 html += `
                 <tr>
@@ -139,11 +140,12 @@
         function deletePoli(index) {
 
             let konfirmasi =
-                confirm(`Yakin ingin hapus data ${Pasien[index].namaPasien}?`)
+                confirm(`Yakin ingin hapus data ${Poli[index].namaPasien}?`)
 
             if (konfirmasi) {
-                Pasien.splice(index, 1)
+                Poli.splice(index, 1)
                 renderTable()
+                localStorage.setItem('Poli', JSON.stringify(Poli))
                 alert("Data berhasil dihapus")
             }
         }
@@ -151,12 +153,12 @@
         function updatePoli(index) {
 
             document.getElementById("submit").innerText = "Update"
-            document.getElementById("namaPasien").value = Pasien[index].namaPasien
-            document.getElementById("diagnosa").value = Pasien[index].diagnosa
-            document.getElementById("tindakan").value = Pasien[index].tindakan
+            document.getElementById("namaPasien").value = Poli[index].namaPasien
+            document.getElementById("diagnosa").value = Poli[index].diagnosa
+            document.getElementById("tindakan").value = Poli[index].tindakan
             indexupdate = index
         }
-
+        renderTable();
     </script>
 
 </body>

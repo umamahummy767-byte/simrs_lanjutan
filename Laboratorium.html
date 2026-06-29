@@ -72,7 +72,8 @@
 
     <script>
 
-        let laboratorium = [];
+        let laboratorium = localStorage.getItem('laboratorium') ? JSON.parse(localStorage.
+        getItem('laboratorium')) : []
         let indexUpdate = -1;
 
         function simpanLab() {
@@ -90,7 +91,7 @@
                         pemeriksaan: jenisPemeriksaan,
                         hasil
                     };
-
+                    localStorage.setItem('laboratorium', JSON.stringify(laboratorium))
                     document.getElementById("submit").innerText = "Simpan Hasil";
                     indexUpdate = -1;
 
@@ -103,7 +104,7 @@
                         pemeriksaan: jenisPemeriksaan,
                         hasil
                     });
-
+                    localStorage.setItem('laboratorium', JSON.stringify(laboratorium))
                     alert("Data laboratorium berhasil disimpan!");
                 }
 
@@ -150,29 +151,20 @@
             if (konfirmasi) {
 
                 laboratorium.splice(index, 1);
-
                 renderTable();
-
+                localStorage.setItem('laboratorium', JSON.stringify(laboratorium))
                 alert("Data berhasil dihapus!");
             }
         }
 
         function updateLab(index) {
 
-            document.getElementById("namaPasien").value =
-                laboratorium[index].nama;
-
-            document.getElementById("jenisPemeriksaan").value =
-                laboratorium[index].pemeriksaan;
-
-            document.getElementById("hasilLab").value =
-                laboratorium[index].hasil;
-
+            document.getElementById("namaPasien").value = laboratorium[index].nama;
+            document.getElementById("jenisPemeriksaan").value = laboratorium[index].pemeriksaan;
+            document.getElementById("hasilLab").value = laboratorium[index].hasil;
             document.getElementById("submit").innerText = "Update";
-
             indexUpdate = index;
         }
-
         renderTable();
     </script>
 

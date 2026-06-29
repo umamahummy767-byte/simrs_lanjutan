@@ -61,7 +61,8 @@
 
     <script>
 
-        let Pasien = []
+        let Kasir = localStorage.getItem('pasien') ? JSON.parse(localStorage.
+        getItem('pasien')) : []
         let indexupdate = -1
 
         function submitKasir() {
@@ -69,15 +70,15 @@
             let namaPasien = document.getElementById("namaPasien").value.trim()
             let totalPembayaran = document.getElementById("totalPembayaran").value.trim()
 
-            if (namaPasien && totalPembayaran) {
+            if (namaPasien, totalPembayaran) {
 
                 if (indexupdate !== -1) {
 
-                    Pasien[indexupdate] = {
+                    Kasir[indexupdate] = {
                         namaPasien,
                         totalPembayaran
                     }
-
+                    localStorage.setItem('Kasir', JSON.stringify(Kasir))
                     document.getElementById("submit").innerText = "Simpan"
                     indexupdate = -1
 
@@ -85,11 +86,11 @@
 
                 } else {
 
-                    Pasien.push({
+                    Kasir.push({
                         namaPasien,
                         totalPembayaran
                     })
-
+                    localStorage.setItem('Kasir', JSON.stringify(Kasir))
                     alert("Data kasir berhasil disimpan")
                 }
 
@@ -107,7 +108,7 @@
 
             let html = ""
 
-            Pasien.forEach((item, index) => {
+            Kasir.forEach((item, index) => {
 
                 html += `
                 <tr>
@@ -129,11 +130,12 @@
         function deleteKasir(index) {
 
             let konfirmasi =
-                confirm(`Yakin ingin hapus data ${Pasien[index].namaPasien}?`)
+                confirm(`Yakin ingin hapus data ${Kasir[index].namaPasien}?`)
 
             if (konfirmasi) {
-                Pasien.splice(index, 1)
+                Kasir.splice(index, 1)
                 renderTable()
+                localStorage.setItem('Kasir', JSON.stringify(Kasir))
                 alert("Data berhasil dihapus")
             }
         }
@@ -141,11 +143,11 @@
         function updateKasir(index) {
 
             document.getElementById("submit").innerText = "Update"
-            document.getElementById("namaPasien").value = Pasien[index].namaPasien
-            document.getElementById("totalPembayaran").value = Pasien[index].totalPembayaran
+            document.getElementById("namaPasien").value = Kasir[index].namaPasien
+            document.getElementById("totalPembayaran").value = Kasir[index].totalPembayaran
             indexupdate = index
         }
-
+        renderTable();
     </script>
 
 </body>
